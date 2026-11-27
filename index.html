@@ -158,7 +158,7 @@ function inicio(){
   <p data-leer>Dos personas, un solo cargo y una frase que suena razonable. Hoy usted participa en la selección, y lo que decida cambiará la historia.</p>
   <div class="cast">${[['usted','<b>Usted</b><br>Analista de selección, primer día'],['marta','<b>Marta</b><br>Coordinadora de talento humano'],['hector','<b>Héctor</b><br>Jefe del área que contrata'],['camila','<b>Camila</b><br>Candidata'],['andres','<b>Andrés</b><br>Candidato']].map(([w,t])=>`<figure>${face(w,NOMBRES[w])}<figcaption>${t}</figcaption></figure>`).join('')}</div>
   <p class="mut">Duración aproximada: 8 minutos. Puede activar la narración arriba.</p>
-  <div class="row"><button class="btn" id="go">Comenzar la historia</button></div>`,0);
+  <div class="row"><button class="btn" id="go">Comenzar la historia</button><a class="btn ghost" style="text-decoration:none" href="actividades/">Ir a las actividades</a></div>`,0);
   $('#go').onclick=contexto;
 }
 
@@ -246,7 +246,7 @@ function cierre(){
   <p class="mut">Video generado con Gemini Notebook.</p>
   <h3><label for="ref">Para pensar: ¿qué frase «razonable» ha escuchado que escondiera un prejuicio?</label></h3>
   <textarea id="ref" placeholder="Escriba su reflexión para compartirla en clase (no se guarda ni se envía)."></textarea>
-  <div class="row"><a class="btn" style="text-decoration:none" href="https://fremen93.github.io/sesgo-invisible/" target="_blank" rel="noopener">Practicar con las actividades ↗</a><button class="btn ghost" id="go">Vivir otra historia</button></div>`,8);
+  <div class="row"><a class="btn" style="text-decoration:none" href="actividades/">Practicar con las actividades ➜</a><button class="btn ghost" id="go">Vivir otra historia</button></div>`,8);
   $('#go').onclick=inicio;
   $('#vid').onplay=()=>{if(synth)synth.cancel()};
 }
