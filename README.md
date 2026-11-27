@@ -2,6 +2,8 @@
 
 Narrativa digital interactiva sobre los sesgos en la selección de personal.
 
+**Integrante:** Dina Ileana Castro Cardona
+
 **URL:** https://fremen93.github.io/no-es-el-perfil/
 
 ## Objetivo de aprendizaje
