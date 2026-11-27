@@ -246,7 +246,7 @@ function cierre(){
   <p class="mut">Video generado con Gemini Notebook.</p>
   <h3><label for="ref">Para pensar: ¿qué frase «razonable» ha escuchado que escondiera un prejuicio?</label></h3>
   <textarea id="ref" placeholder="Escriba su reflexión para compartirla en clase (no se guarda ni se envía)."></textarea>
-  <div class="row"><button class="btn" id="go">Vivir otra historia</button></div>`,8);
+  <div class="row"><a class="btn" style="text-decoration:none" href="https://fremen93.github.io/sesgo-invisible/" target="_blank" rel="noopener">Practicar con las actividades ↗</a><button class="btn ghost" id="go">Vivir otra historia</button></div>`,8);
   $('#go').onclick=inicio;
   $('#vid').onplay=()=>{if(synth)synth.cancel()};
 }
