@@ -16,9 +16,9 @@ Quien participa es analista de selección en su primer día y debe cubrir un car
 
 Integra texto, ilustraciones, narración en audio y video. Los personajes, la empresa y las cifras del caso son ficticios.
 
-## Actividades complementarias
+## Recorrido
 
-En el mismo enlace, desde el inicio o al cierre de la historia, se puede practicar con las actividades interactivas y la introducción del recurso anterior, «El Sesgo Invisible».
+En un solo enlace: 1) introducción al tema, 2) historia interactiva con video de cierre y 3) actividades. La introducción y las actividades vienen del recurso anterior, «El Sesgo Invisible».
 
 ## Herramientas utilizadas
 

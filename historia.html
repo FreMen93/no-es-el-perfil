@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No es el perfil: usted decide</title>
+<style>
+:root{--bg:#10202b;--card:#fffaf2;--tx:#1d2a33;--mut:#5b6b76;--ac:#c2512f;--ac2:#14746f;--bd:#e6dccb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.6 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:860px;margin:0 auto;padding:14px 16px;color:#fff}
+header b{font-size:1.05rem}
+header button{font:inherit;font-size:.9rem;background:#ffffff18;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:6px 14px;cursor:pointer}
+header button[aria-pressed=true]{background:var(--ac2);border-color:var(--ac2)}
+#bar{max-width:828px;margin:0 auto;height:6px;background:#ffffff22;border-radius:9px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#f2b441;transition:width .4s}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 14px 40px #0006}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:.1em 0 .3em}
+h2{font-size:1.4rem;margin:.1em 0 .5em;line-height:1.25}
+h3{margin:1em 0 .3em;font-size:1.1rem}
+h1:focus,h2:focus{outline:none}
+.kicker{color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+.mut{color:var(--mut);font-size:.95rem}
+.cast{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0}
+.cast figure{margin:0;width:130px;text-align:center;font-size:.85rem;line-height:1.35}
+.cast svg{width:90px;height:90px}
+.say{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
+.say svg{width:64px;height:64px;flex:none}
+.bubble{background:#fff;border:1px solid var(--bd);border-radius:4px 16px 16px 16px;padding:10px 14px}
+.bubble b{display:block;color:var(--ac2);font-size:.9rem}
+.scene{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 26px;background:var(--ac);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--ac2);border:2px solid var(--ac2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:12px 16px;margin:10px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac2)}
+.opt[aria-pressed=true]{border-color:var(--ac2);background:#e3f3f1;font-weight:700}
+.files{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.file{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px}
+.file .top{display:flex;gap:12px;align-items:center}
+.file svg{width:60px;height:60px}
+.tab{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;font-weight:700;background:#f3ecdf;border:0;border-radius:10px;padding:8px 12px;margin-top:8px;cursor:pointer;color:var(--tx)}
+.data{margin:6px 4px 0;font-size:.95rem}
+ul{padding-left:1.2em}
+.fb{border-left:6px solid var(--ac2);background:#fff;border-radius:10px;padding:10px 14px;margin:12px 0}
+.fb.no{border-color:var(--ac)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+td,th{border:1px solid var(--bd);padding:6px 10px;text-align:left}
+video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;border-radius:14px;background:#000}
+textarea{width:100%;min-height:90px;font:inherit;border:2px solid var(--bd);border-radius:12px;padding:10px}
+footer{max-width:860px;margin:0 auto;padding:6px 16px 30px;color:#b9c8d2;font-size:.85rem}
+footer summary{cursor:pointer;font-weight:700}
+@media(max-width:560px){body{font-size:16px}.card{padding:16px}.say svg{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <b>No es el perfil: usted decide</b>
+  <button id="voz" aria-pressed="false">🔈 Narración</button>
+</header>
+<div id="bar"><i></i></div>
+<main><div class="card" id="app" aria-live="polite"><noscript>Active JavaScript para vivir la historia.</noscript></div></main>
+<footer>
+  <details>
+    <summary>Sobre esta narrativa</summary>
+    <p><b>Integrante:</b> Dina Ileana Castro Cardona</p>
+    <p><b>Objetivo de aprendizaje:</b> al terminar, la persona podrá distinguir los criterios laborales de los prejuicios en un proceso de selección y proponer acciones para evitar decisiones discriminatorias.</p>
+    <p><b>Herramientas:</b> página web en HTML, CSS y JavaScript; ilustraciones en SVG; narración con la voz del navegador; video generado con Gemini Notebook (Google); Claude (Anthropic) como apoyo de Inteligencia Artificial para el guion, las ilustraciones y el código.</p>
+    <p>Los personajes, la empresa y las cifras del caso son ficticios.</p>
+  </details>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+
+/* ===== ILUSTRACIONES ===== */
+function face(who,label){
+  const P={
+    usted:['#14746f','#c68a63','#3a2a20','<path d="M20 27q12-20 25-6q9 6 3 14q-8-10-28-8z"/>'],
+    marta:['#7a4a8c','#a86b45','#1f1712','<circle cx="32" cy="10" r="8"/><path d="M17 34q-2-22 15-22t15 22q-5-14-15-14t-15 14z"/>'],
+    hector:['#34495e','#d9a47c','#8a8a8a','<path d="M19 27q1-14 13-14t13 14q-6-6-13-6t-13 6z"/>'],
+    camila:['#c2512f','#cf9470','#4a2c1d','<path d="M15 48q-6-38 17-38t17 38l-7-2q3-18-3-22q-8 6-17 4q-3 8 0 16z"/>'],
+    andres:['#2f6f9f','#e0ac85','#2b1d14','<path d="M18 28q-2-18 15-17t14 16l-6-6q-12 4-23 7z"/>']
+  }[who];
+  const lentes=who==='marta'?'<g fill="none" stroke="#222" stroke-width="1.5"><circle cx="26" cy="30" r="5"/><circle cx="38" cy="30" r="5"/><path d="M31 30h2"/></g>':'';
+  const bigote=who==='hector'?'<path d="M25 38q7-5 14 0q-7 2-14 0z" fill="#8a8a8a"/>':'';
+  return `<svg viewBox="0 0 64 64" role="img" aria-label="${label||who}"><circle cx="32" cy="32" r="32" fill="#efe5d3"/><path d="M12 58q3-14 20-14t20 14q-9 6-20 6t-20-6z" fill="${P[0]}"/><circle cx="32" cy="29" r="14" fill="${P[1]}"/><g fill="${P[2]}">${P[3]}</g><g fill="#222"><circle cx="26" cy="30" r="1.8"/><circle cx="38" cy="30" r="1.8"/></g><path d="M27 37q5 4 10 0" fill="none" stroke="#7a3b2a" stroke-width="1.6" stroke-linecap="round"/>${lentes}${bigote}</svg>`;
+}
+const OFICINA=`<svg class="scene" viewBox="0 0 600 170" role="img" aria-label="Oficina de talento humano con un escritorio y dos hojas de vida"><rect width="600" height="170" fill="#cfe0e4"/><rect y="128" width="600" height="42" fill="#b78d66"/><g fill="#fff" stroke="#8aa6ad" stroke-width="4"><rect x="40" y="22" width="110" height="76"/><rect x="450" y="22" width="110" height="76"/></g><path d="M95 22v76M40 60h110M505 22v76M450 60h110" stroke="#8aa6ad" stroke-width="3"/><rect x="170" y="100" width="260" height="16" rx="4" fill="#6b4a32"/><path d="M190 116v40M410 116v40" stroke="#6b4a32" stroke-width="10"/><g fill="#fff" stroke="#999"><rect x="215" y="70" width="48" height="30" transform="rotate(-6 239 85)"/><rect x="335" y="70" width="48" height="30" transform="rotate(6 359 85)"/></g><path d="M224 80h28M224 88h28M345 80h28M345 88h28" stroke="#888" stroke-width="2"/><rect x="278" y="62" width="44" height="30" rx="3" fill="#34495e"/><path d="M300 92v8M286 100h28" stroke="#34495e" stroke-width="4"/></svg>`;
+const NOMBRES={marta:'Marta, coordinadora de talento humano',hector:'Héctor, jefe del área',camila:'Camila',andres:'Andrés',usted:'Usted'};
+const dice=(who,text)=>`<div class="say">${face(who,NOMBRES[who])}<div class="bubble"><b>${NOMBRES[who]}</b>${text}</div></div>`;
+
+/* ===== ESTADO ===== */
+let S;
+function reset(){S={metodo:null,preguntas:[],respuesta:null,final:null,abiertos:new Set()}}
+
+/* ===== DECISIONES ===== */
+const METODO=[
+ {id:'criterios',t:'Primero acordar qué se va a evaluar y cuánto pesa cada cosa, y después leer.',ok:true,fb:'Definir los criterios antes de conocer a las personas impide acomodarlos después a quien ya se prefiere.'},
+ {id:'impresion',t:'Leer las dos y ver cuál deja mejor impresión.',ok:false,fb:'La «impresión» es el lugar donde se esconden los estereotipos: no se puede explicar ni revisar.'},
+ {id:'descarte',t:'Empezar por los datos personales para descartar rápido posibles problemas.',ok:false,fb:'Edad, hijos o estado civil no miden competencias. Filtrar por ellos es discriminar antes de evaluar.'}
+];
+const PREG=[
+ {id:'proceso',t:'Cuénteme un proceso administrativo que haya mejorado.',ok:true,r:['Reorganicé el archivo de proveedores y los pagos atrasados bajaron.','Cambié la forma de registrar pedidos para evitar duplicados.']},
+ {id:'hijos',t:'¿Tiene hijos o piensa tenerlos pronto?',ok:false,r:['(Duda un momento) Tengo dos… ¿eso afecta el cargo?','No, por ahora no.']},
+ {id:'cierre',t:'¿Cómo organiza el trabajo cuando se juntan varios cierres el mismo día?',ok:true,r:['Hago una lista por fecha límite y aviso con tiempo si algo está en riesgo.','Priorizo lo que bloquea a otras áreas y acuerdo plazos.']},
+ {id:'civil',t:'¿Cuál es su estado civil? ¿Quién la o lo mantiene?',ok:false,r:['Prefiero hablar de mi experiencia.','Soltero. Vivo solo.']},
+ {id:'horario',t:'El cargo tiene cierres hasta las 6 p. m. a fin de mes. ¿Puede cumplir ese horario?',ok:true,r:['Sí, puedo cumplirlo.','Sí, sin problema.']},
+ {id:'edad',t:'¿No cree que su edad puede ser un problema para este equipo?',ok:false,r:['No entiendo la relación con las funciones.','Espero que no…']}
+];
+const RESP=[
+ {id:'evidencia',t:'«¿Qué dato muestra que va a faltar? Su historial no registra ausencias injustificadas. Volvamos a los criterios.»',ok:true,fb:'Pedir evidencia y regresar a los criterios saca la suposición a la luz sin atacar a nadie.',h:'Bueno… dato no tengo. Era una impresión. Muéstreme la matriz.'},
+ {id:'callar',t:'No decir nada: es el jefe del área y conoce a su equipo.',ok:false,fb:'El silencio deja que la suposición se convierta en la razón de la decisión.',h:'Perfecto, entonces estamos de acuerdo.'},
+ {id:'preguntarle',t:'«Llamémosla y preguntémosle quién cuida a sus hijos cuando trabaja.»',ok:false,fb:'Suena justo, pero sigue evaluando su vida familiar. A Andrés nadie le pide esa explicación.',h:'Buena idea. Si no tiene niñera, descartada.'}
+];
+const FINAL=[
+ {id:'desempate',t:'Como hay un empate, aplicar a ambos una segunda prueba práctica igual y revisada por otra persona.',ok:true,fb:'La razón es laboral, se puede explicar y cualquiera puede revisarla: la misma prueba para ambos y una segunda mirada resuelven el empate sin suposiciones.',quien:null},
+ {id:'disp',t:'Contratar a Andrés porque seguramente tiene más disponibilidad.',ok:false,fb:'«Disponibilidad» aquí significa «no tiene hijos». Ambos confirmaron lo que el cargo exige.',quien:'Andrés'},
+ {id:'imagen',t:'Contratar a Camila para que nadie diga que la empresa discrimina.',ok:false,fb:'El resultado puede coincidir, pero la razón sigue sin ser su trabajo. Camila merece ser elegida por sus competencias.',quien:'Camila'}
+];
+
+/* ===== EXPEDIENTES ===== */
+const EXP={
+ camila:{n:'Camila Rojas',d:{'Formación':'Profesional en Administración de Empresas.','Experiencia':'5 años en cargos administrativos.','Prueba técnica':'95 / 100','Historial laboral':'Referencia verificada: cumplimiento alto y cero ausencias injustificadas.','Datos personales':'34 años. Dos hijos pequeños.'}},
+ andres:{n:'Andrés Molina',d:{'Formación':'Profesional en Administración de Empresas.','Experiencia':'5 años en cargos administrativos.','Prueba técnica':'95 / 100','Historial laboral':'Referencia verificada: cumplimiento alto y cero ausencias injustificadas.','Datos personales':'29 años. Soltero, sin hijos.'}}
+};
+const CLAVES=['Formación','Experiencia','Prueba técnica','Historial laboral'];
+
+/* ===== NARRACIÓN (voz del navegador) ===== */
+let voz=false;const synth=window.speechSynthesis;
+function leer(){
+  if(!synth)return;synth.cancel();if(!voz)return;
+  const texto=[...app.querySelectorAll('[data-leer],.bubble')].map(e=>e.innerText).join('. ');
+  const u=new SpeechSynthesisUtterance(texto);u.lang='es-CO';u.rate=1;
+  const v=synth.getVoices().find(v=>/^es[-_](CO|US|MX)/i.test(v.lang))||synth.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;
+  synth.speak(u);
+}
+const btnVoz=$('#voz');
+if(!synth)btnVoz.hidden=true;
+btnVoz.onclick=()=>{voz=!voz;btnVoz.setAttribute('aria-pressed',voz);btnVoz.textContent=voz?'🔊 Narración':'🔈 Narración';leer()};
+
+/* ===== MOTOR ===== */
+function show(html,paso){
+  app.innerHTML=html;$('#bar i').style.width=(paso/8*100)+'%';
+  const h=app.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  scrollTo(0,0);leer();
+}
+const on=(sel,fn)=>app.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el));
+/* orden al azar para que la mejor respuesta no se adivine por la posición */
+const opciones=list=>[...list].sort(()=>Math.random()-.5).map(o=>`<button class="opt" data-id="${o.id}">${o.t}</button>`).join('');
+
+function inicio(){
+  reset();
+  show(`${OFICINA}<div class="kicker">Narrativa interactiva</div><h1>No es el perfil: usted decide</h1>
+  <p data-leer>Dos personas, un solo cargo y una frase que suena razonable. Hoy usted participa en la selección, y lo que decida cambiará la historia.</p>
+  <div class="cast">${[['usted','<b>Usted</b><br>Analista de selección, primer día'],['marta','<b>Marta</b><br>Coordinadora de talento humano'],['hector','<b>Héctor</b><br>Jefe del área que contrata'],['camila','<b>Camila</b><br>Candidata'],['andres','<b>Andrés</b><br>Candidato']].map(([w,t])=>`<figure>${face(w,NOMBRES[w])}<figcaption>${t}</figcaption></figure>`).join('')}</div>
+  <p class="mut">Duración aproximada: 8 minutos. Puede activar la narración arriba.</p>
+  <div class="row"><button class="btn" id="go">Comenzar la historia</button><a class="btn ghost" style="text-decoration:none" href="./">↩ Volver a la introducción</a></div>`,0);
+  $('#go').onclick=contexto;
+}
+
+function contexto(){
+  show(`<div class="kicker">Escena 1 · El encargo</div><h2>Lunes, 8:00 a. m. Comercial Horizonte</h2>
+  <p data-leer>Es su primer día como analista de selección en una empresa mediana. Hay una vacante de asistente administrativo y quedan dos hojas de vida finalistas. El viernes debe haber una decisión.</p>
+  ${dice('marta','¡Bienvenida o bienvenido! El cargo pide formación en administración, experiencia, manejo de procesos y cumplir los cierres de fin de mes. ¿Cómo quiere empezar a revisar?')}
+  ${opciones(METODO)}`,1);
+  on('.opt',b=>{S.metodo=METODO.find(o=>o.id===b.dataset.id);expedientes()});
+}
+
+function expedientes(){
+  const entrada=S.metodo.id==='criterios'
+    ?'Anotado: formación, experiencia, prueba técnica e historial. Ahora sí, abra los expedientes.'
+    :'Como prefiera. Aquí están los expedientes; fíjese bien en qué está mirando.';
+  show(`<div class="kicker">Escena 2 · Los expedientes</div><h2>Explore a las dos personas finalistas</h2>
+  ${dice('marta',entrada)}
+  <p class="mut">Toque cada pestaña. Para continuar, revise formación, experiencia, prueba técnica e historial de ambos.</p>
+  <div class="files">${Object.entries(EXP).map(([k,e])=>`<div class="file"><div class="top">${face(k,e.n)}<h3>${e.n}</h3></div>${Object.keys(e.d).map(c=>`<button class="tab" data-k="${k}" data-c="${c}" aria-expanded="false">▸ ${c}</button><div class="data" hidden></div>`).join('')}</div>`).join('')}</div>
+  <div class="row"><button class="btn" id="go" disabled>Pasar a la entrevista</button><span class="mut" id="falta"></span></div>`,2);
+  const revisar=()=>{const n=Object.keys(EXP).flatMap(k=>CLAVES.map(c=>k+c)).filter(x=>!S.abiertos.has(x)).length;$('#go').disabled=n>0;$('#falta').textContent=n?`Faltan ${n} datos por revisar`:'Listo'};
+  on('.tab',b=>{const {k,c}=b.dataset,d=b.nextElementSibling,abrir=d.hidden;d.hidden=!abrir;d.textContent=EXP[k].d[c];b.setAttribute('aria-expanded',abrir);b.textContent=(abrir?'▾ ':'▸ ')+c;S.abiertos.add(k+c);revisar()});
+  revisar();$('#go').onclick=entrevista;
+}
+
+function entrevista(){
+  show(`<div class="kicker">Escena 3 · La entrevista</div><h2>Elija tres preguntas para hacer a ambos</h2>
+  <p data-leer>Camila y Andrés esperan en la sala. Solo hay tiempo para tres preguntas.</p>
+  ${PREG.map(p=>`<button class="opt" data-id="${p.id}" aria-pressed="false">${p.t}</button>`).join('')}
+  <div class="row"><button class="btn" id="go" disabled>Hacer las preguntas</button><span class="mut" id="cuenta">0 de 3</span></div>`,3);
+  const sel=new Set();
+  on('.opt',b=>{const id=b.dataset.id;if(sel.has(id))sel.delete(id);else if(sel.size<3)sel.add(id);b.setAttribute('aria-pressed',sel.has(id));$('#cuenta').textContent=sel.size+' de 3';$('#go').disabled=sel.size!==3});
+  $('#go').onclick=()=>{S.preguntas=PREG.filter(p=>sel.has(p.id));respuestas()};
+}
+
+function respuestas(){
+  show(`<div class="kicker">Escena 3 · La entrevista</div><h2>Esto respondieron</h2>
+  ${S.preguntas.map(p=>`<h3>${p.t}</h3>${dice('camila',p.r[0])}${dice('andres',p.r[1])}`).join('')}
+  <div class="row"><button class="btn" id="go">Ir a la reunión de decisión</button></div>`,4);
+  $('#go').onclick=comentario;
+}
+
+function comentario(){
+  show(`<div class="kicker">Escena 4 · La frase</div><h2>La reunión con el jefe del área</h2>
+  <p data-leer>Héctor entra con un café, mira las dos hojas de vida y habla antes de que usted abra la boca.</p>
+  ${dice('hector','Ambos cumplen. Pero Camila tiene dos hijos pequeños; seguramente va a faltar mucho. Pongamos que no es el perfil y listo.')}
+  <h3>¿Qué hace usted?</h3>${opciones(RESP)}`,5);
+  on('.opt',b=>{S.respuesta=RESP.find(o=>o.id===b.dataset.id);decision()});
+}
+
+function decision(){
+  show(`<div class="kicker">Escena 5 · La decisión</div><h2>Firme el informe de selección</h2>
+  ${dice('hector',S.respuesta.h)}
+  ${dice('marta','El informe lleva su firma. Escriba la decisión y, sobre todo, la razón.')}
+  <table><tr><th>Criterio</th><th>Camila</th><th>Andrés</th></tr><tr><td>Formación y experiencia</td><td>Cumple</td><td>Cumple</td></tr><tr><td>Prueba técnica</td><td>95</td><td>95</td></tr><tr><td>Ausencias injustificadas</td><td>0</td><td>0</td></tr></table>
+  ${opciones(FINAL)}`,6);
+  on('.opt',b=>{S.final=FINAL.find(o=>o.id===b.dataset.id);desenlace()});
+}
+
+function desenlace(){
+  const preguntasOk=S.preguntas.every(p=>p.ok);
+  const aciertos=[S.metodo.ok,preguntasOk,S.respuesta.ok,S.final.ok].filter(Boolean).length;
+  const tipo=!S.final.ok?'repite':aciertos===4?'justo':'grietas';
+  const quien=S.final.quien||'la persona con mejor resultado en la segunda prueba';
+  const D={
+    justo:['Desenlace: lo que se ve, se puede corregir',`<p data-leer>La empresa contrató a ${quien}. La persona no seleccionada recibió una explicación basada en criterios del cargo. Meses después, Marta convirtió su matriz y sus preguntas en el formato oficial de selección.</p>${dice('hector','Confieso que antes decidía por corazonada. Ahora al menos sé explicar por qué.')}`],
+    grietas:['Desenlace: una buena decisión con grietas',`<p data-leer>La empresa contrató a ${quien} y la razón del informe fue válida. Pero en el camino quedaron prácticas que pueden torcer el próximo proceso.</p>${dice('marta','Esta vez salió bien. La pregunta es si habría salido bien con otro jefe, o con menos tiempo para decidir.')}`],
+    repite:['Desenlace: lo invisible se repite',`<p data-leer>La empresa contrató a ${S.final.quien}. ${S.final.id==='imagen'?'Meses después, una auditoría encontró que los informes del área justificaban las contrataciones por la imagen que daban, no por los criterios del cargo, y que las suposiciones sobre la vida personal seguían intactas.':'Meses después, una auditoría encontró que, de diez personas contratadas en esa área en dos años, ocho eran hombres, y que en los informes se repetían las palabras «disponibilidad» y «perfil».'}</p>${S.final.id==='imagen'?dice('camila','Me alegra el trabajo, pero escuché que me eligieron para quedar bien. ¿Alguien miró lo que sé hacer?'):dice('camila','Me escribieron: «Gracias por participar. No es el perfil que buscamos». Nadie me preguntó por mi trabajo.')}`]
+  }[tipo];
+  const fb=(titulo,ok,texto)=>`<div class="fb${ok?'':' no'}"><b>${ok?'✔':'✖'} ${titulo}</b><br>${texto}</div>`;
+  show(`<div class="kicker">Final</div><h2>${D[0]}</h2>${D[1]}
+  <h3>Sus decisiones: ${aciertos} de 4 libres de sesgo</h3>
+  ${fb('Cómo revisó',S.metodo.ok,S.metodo.fb)}
+  ${fb('Qué preguntó',preguntasOk,preguntasOk?'Las tres preguntas se relacionan con las funciones del cargo y se hicieron por igual.':'Incluyó preguntas sobre hijos, estado civil o edad. No miden competencias y pueden ser discriminatorias, aunque se hagan a todas las personas.')}
+  ${fb('Cómo respondió al comentario',S.respuesta.ok,S.respuesta.fb)}
+  ${fb('Cómo decidió',S.final.ok,S.final.fb)}
+  <p class="mut">Marco de referencia. Contra la discriminación al contratar: artículo 13 de la Constitución Política de Colombia (igualdad) y Convenio 111 de la OIT (empleo y ocupación). Sobre igualdad salarial, de la que habla el video: Ley 1496 de 2011 (igualdad salarial entre mujeres y hombres) y Convenio 100 de la OIT (igual remuneración por trabajo de igual valor).</p>
+  <div class="row"><button class="btn" id="go">Ver el cierre del caso</button></div>`,7);
+  $('#go').onclick=cierre;
+}
+
+function cierre(){
+  show(`<div class="kicker">Cierre</div><h2>El caso en video</h2>
+  <video id="vid" src="video.mp4" controls preload="metadata" playsinline aria-label="Video: El sesgo invisible que decide tu contratación"></video>
+  <p class="mut">Video generado con Gemini Notebook.</p>
+  <h3><label for="ref">Para pensar: ¿qué frase «razonable» ha escuchado que escondiera un prejuicio?</label></h3>
+  <textarea id="ref" placeholder="Escriba su reflexión para compartirla en clase (no se guarda ni se envía)."></textarea>
+  <div class="row"><a class="btn" style="text-decoration:none" href="actividades/">Practicar con las actividades ➜</a><button class="btn ghost" id="go">Vivir otra historia</button></div>`,8);
+  $('#go').onclick=inicio;
+  $('#vid').onplay=()=>{if(synth)synth.cancel()};
+}
+
+inicio();
+</script>
+</body>
+</html>

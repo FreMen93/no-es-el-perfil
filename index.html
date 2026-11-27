@@ -3,255 +3,337 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>No es el perfil: usted decide</title>
+<title>El Sesgo Invisible · Introducción</title>
 <style>
-:root{--bg:#10202b;--card:#fffaf2;--tx:#1d2a33;--mut:#5b6b76;--ac:#c2512f;--ac2:#14746f;--bd:#e6dccb}
+:root{--pu:#4b2a7b;--pu2:#7c4dcc;--gr:#0f9d6b;--or:#f59e0b;--rd:#e53935;--bg:#120a24;--tx:#f5f0ff;--mut:#d9c9ff;--card:rgba(255,255,255,.09);--bd:rgba(255,255,255,.18)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.6 "Segoe UI",system-ui,sans-serif;min-height:100vh}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:860px;margin:0 auto;padding:14px 16px;color:#fff}
-header b{font-size:1.05rem}
-header button{font:inherit;font-size:.9rem;background:#ffffff18;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:6px 14px;cursor:pointer}
-header button[aria-pressed=true]{background:var(--ac2);border-color:var(--ac2)}
-#bar{max-width:828px;margin:0 auto;height:6px;background:#ffffff22;border-radius:9px;overflow:hidden}
-#bar i{display:block;height:100%;width:0;background:#f2b441;transition:width .4s}
-main{max-width:860px;margin:0 auto;padding:16px}
-.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 14px 40px #0006}
-h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:.1em 0 .3em}
-h2{font-size:1.4rem;margin:.1em 0 .5em;line-height:1.25}
-h3{margin:1em 0 .3em;font-size:1.1rem}
-h1:focus,h2:focus{outline:none}
-.kicker{color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
-.mut{color:var(--mut);font-size:.95rem}
-.cast{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0}
-.cast figure{margin:0;width:130px;text-align:center;font-size:.85rem;line-height:1.35}
-.cast svg{width:90px;height:90px}
-.say{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
-.say svg{width:64px;height:64px;flex:none}
-.bubble{background:#fff;border:1px solid var(--bd);border-radius:4px 16px 16px 16px;padding:10px 14px}
-.bubble b{display:block;color:var(--ac2);font-size:.9rem}
-.scene{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:14px}
-.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 26px;background:var(--ac);color:#fff;cursor:pointer}
-.btn:disabled{opacity:.4;cursor:default}
-.btn.ghost{background:transparent;color:var(--ac2);border:2px solid var(--ac2)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:12px 16px;margin:10px 0;cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--ac2)}
-.opt[aria-pressed=true]{border-color:var(--ac2);background:#e3f3f1;font-weight:700}
-.files{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.file{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px}
-.file .top{display:flex;gap:12px;align-items:center}
-.file svg{width:60px;height:60px}
-.tab{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;font-weight:700;background:#f3ecdf;border:0;border-radius:10px;padding:8px 12px;margin-top:8px;cursor:pointer;color:var(--tx)}
-.data{margin:6px 4px 0;font-size:.95rem}
-ul{padding-left:1.2em}
-.fb{border-left:6px solid var(--ac2);background:#fff;border-radius:10px;padding:10px 14px;margin:12px 0}
-.fb.no{border-color:var(--ac)}
-table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
-td,th{border:1px solid var(--bd);padding:6px 10px;text-align:left}
-video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;border-radius:14px;background:#000}
-textarea{width:100%;min-height:90px;font:inherit;border:2px solid var(--bd);border-radius:12px;padding:10px}
-footer{max-width:860px;margin:0 auto;padding:6px 16px 30px;color:#b9c8d2;font-size:.85rem}
-footer summary{cursor:pointer;font-weight:700}
-@media(max-width:560px){body{font-size:16px}.card{padding:16px}.say svg{width:48px;height:48px}}
-@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 20% 0,#3a1d6e 0,#120a24 55%) fixed;color:var(--tx);font:18px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:#ffd37a}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header.hero{padding:70px 0 40px;text-align:center}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:.2em 0;background:linear-gradient(90deg,#fff,#c9a8ff,#ffd37a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 .4em;line-height:1.2}
+h3{margin:.2em 0 .3em;font-size:1.15rem}
+.lead{color:var(--mut);font-size:1.2rem;max-width:660px;margin:0 auto 1.2em}
+.btn{display:inline-block;font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 28px;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--pu2),#e0489b);box-shadow:0 8px 24px #0006;transition:transform .15s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn[hidden]{display:none}
+.btn.ghost{background:var(--card);border:1px solid var(--bd);box-shadow:none}
+nav.toc{position:sticky;top:0;z-index:10;background:#120a24ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--tx);font-size:.9rem;padding:6px 12px;border-radius:999px;background:var(--card)}
+nav.toc a:hover{background:var(--pu2)}
+section{padding:46px 0 10px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px 20px;margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid .panel{margin:0}
+.big{font-size:1.35rem;font-weight:700;border-left:5px solid var(--or);padding-left:14px;margin:18px 0}
+.icon{font-size:1.8rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;background:var(--pu2);border-radius:8px;padding:2px 10px;margin-bottom:6px}
+.tag.g{background:var(--gr)}.tag.o{background:var(--or);color:#2a1700}.tag.r{background:var(--rd)}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.say div{border-radius:14px;padding:12px 14px}
+.say .a{background:#e5393522;border:1px solid #e5393566}
+.say .b{background:#0f9d6b22;border:1px solid #0f9d6b66}
+@media(max-width:560px){.say{grid-template-columns:1fr}}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--bd)}
+ol.steps li:last-child{border:0}
+ol.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--pu2);font-weight:800;font-size:1.4rem;box-shadow:0 6px 18px #0006}
+ol.steps li:nth-child(5)::before{background:var(--gr)}
+ol.steps li:nth-child(6)::before{background:var(--or);color:#2a1700}
+ol.steps p{margin:.1em 0 0;color:var(--mut)}
+.story{background:linear-gradient(135deg,#7c4dcc33,#e0489b22);border:1px solid var(--bd);border-radius:20px;padding:22px 24px}
+.story p{margin:.7em 0}
+.story .who{color:#ffd37a;font-weight:700}
+.quote{font-style:italic;color:#fff;border-left:4px solid var(--rd);padding-left:12px;margin:12px 0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+.video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--bd);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+ul.clean{margin:.4em 0;padding-left:1.2em}
+ul.clean li{margin:.3em 0}
+footer{text-align:center;padding:50px 0 70px}
+small,.note{color:var(--mut);font-size:.9rem}
+/* imágenes */
+figure{margin:18px 0;text-align:center}
+figure .ph{display:inline-block;max-width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 12px 36px #0008;background:#fff}
+figure img{display:block;max-width:100%;height:auto;transition:transform .25s ease-out;will-change:transform}
+figcaption{color:var(--mut);font-size:.88rem;margin-top:8px}
+.heroimg{max-width:860px;margin:30px auto 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.split figure{margin:0}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* secretos que solo la lupa revela */
+.cur-only{display:none}
+.cur .cur-only{display:block}
+.cur .secret{position:relative;border:1.5px dashed #ffd37a99;border-radius:14px;padding:12px 14px;margin:12px 0}
+.cur .secret::before{content:"🔍 pasa la lupa";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.85rem;font-weight:700;color:#ffd37a;opacity:.75;pointer-events:none;white-space:nowrap}
+.cur .secret.seen::before{display:none}
+.cur .secret>.sc{-webkit-mask-image:radial-gradient(circle 74px at var(--x,-999px) var(--y,-999px),#000 55%,transparent 100%);mask-image:radial-gradient(circle 74px at var(--x,-999px) var(--y,-999px),#000 55%,transparent 100%)}
+.cur .secret.seen{border-style:solid;border-color:#35c98d88}
+.say .sc{padding:0;border:0;background:none}
+.secret .sc>p:first-child{margin-top:0}.secret .sc>p:last-child{margin-bottom:0}
+#found{margin:10px auto 0;font-weight:700;color:#ffd37a}
+/* música */
+#mus{position:fixed;right:14px;bottom:14px;z-index:90;font:inherit;font-weight:700;border:1px solid var(--bd);border-radius:999px;padding:10px 18px;color:#fff;background:#2a1650ee;cursor:pointer;backdrop-filter:blur(6px)}
+#mus.on{background:linear-gradient(135deg,var(--gr),#35c98d)}
+/* cursor: lente luminosa con estela */
+@media (pointer:fine){
+  html.cur,html.cur *{cursor:none!important}
+  #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
+  #lens,#dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;will-change:transform}
+  #lens{width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid #ffd37a;box-shadow:0 0 18px #ffd37a99,inset 0 0 14px #7c4dcc88;background:radial-gradient(circle at 35% 30%,#ffffff40,transparent 60%);backdrop-filter:blur(.5px) saturate(1.4);transition:width .25s,height .25s,margin .25s,border-color .25s,background .25s}
+  #lens::after{content:"";position:absolute;right:-9px;bottom:-9px;width:6px;height:18px;border-radius:4px;background:#ffd37a;transform:rotate(-45deg);transform-origin:top;opacity:.9;transition:opacity .2s}
+  #dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff;box-shadow:0 0 10px #fff}
+  #lens.link{width:70px;height:70px;margin:-35px 0 0 -35px;border-color:#35c98d;background:radial-gradient(circle,#35c98d55,transparent 70%)}
+  #lens.link::after{opacity:0}
+  #lens.zoom{width:92px;height:92px;margin:-46px 0 0 -46px;border-color:#fff}
+  #lens.down{border-color:#e0489b;box-shadow:0 0 28px #e0489b}
+}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){#trail,#lens,#dot{display:none}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header>
-  <b>No es el perfil: usted decide</b>
-  <button id="voz" aria-pressed="false">🔈 Narración</button>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="icon">⚖️</div>
+    <h1>El Sesgo Invisible</h1>
+    <p class="lead">Las decisiones laborales que parecen neutrales, pero esconden prejuicios. Aquí aprendes qué son, cómo reconocerlos y qué hacer, antes de vivir la historia y hacer las actividades.</p>
+    <a class="btn" href="historia.html">Continuar a la historia ➜</a>
+    <a class="btn ghost volver" href="actividades/" hidden>↩ Volver a las actividades</a>
+    <p class="cur-only" id="found" style="text-align:center">🔍 La lupa revela mensajes ocultos en esta página. Encontrados: <span id="fc">0</span>/5</p>
+    <figure class="heroimg float"><span class="ph"><img src="img/hero.jpg" alt="Una balanza con símbolos de mujer y hombre, dos profesionales, monedas apiladas a distinta altura y una mujer haciendo gesto de alto" data-zoom></span></figure>
+  </div>
 </header>
-<div id="bar"><i></i></div>
-<main><div class="card" id="app" aria-live="polite"><noscript>Active JavaScript para vivir la historia.</noscript></div></main>
-<footer>
+
+<nav class="toc"><div class="wrap">
+  
+  <a href="#que-es">¿Qué es?</a>
+  <a href="#como">Cómo funciona</a>
+  <a href="#donde">Dónde aparece</a>
+  <a href="#principio">El principio</a>
+  <a href="#relato">Relato de un caso</a>
+  <a href="#video">Video</a>
+  <a href="#actividades">Actividades</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="que-es">
+  <h2>🌊 ¿Qué es el sesgo invisible?</h2>
+  <p>Son <b>prejuicios y estereotipos que casi nunca se dicen en voz alta</b>, pero que influyen en decisiones laborales: a quién se contrata, cuánto se le paga, a quién se evalúa mejor, capacita o asciende.</p>
+  <p>Se llama <b>invisible</b> porque la decisión <i>parece neutral</i> y suele justificarse con frases que suenan razonables, aunque debajo haya una idea como «tendrá hijos» o «es muy joven».</p>
+  <div class="split">
+    <div class="big" style="margin:0">Es como un iceberg: la decisión se ve arriba; el prejuicio que la motivó queda bajo el agua.</div>
+    <figure><span class="ph"><img src="img/lupa.jpg" alt="Una lupa que destaca a una mujer entre un grupo de profesionales" data-zoom></span><figcaption>La lupa sirve para mirar quién es descartado y por qué.</figcaption></figure>
+  </div>
+  <div class="say">
+    <div class="a"><span class="tag r">Lo que se dice</span><br>«No es el perfil que buscamos.»<br>«Preferimos a alguien con más disponibilidad.»</div>
+    <div class="b secret" data-s="1"><div class="sc"><span class="tag g">Lo que puede haber debajo</span><br>«Es mujer y tal vez tenga hijos.»<br>«Es muy joven / muy mayor para este cargo.»</div></div>
+  </div>
+  <div class="secret" data-s="2"><p class="note sc">Importante: el sesgo no siempre es mala intención. Muchas veces la persona que decide ni siquiera es consciente de que lo hace; por eso hay que aprender a detectarlo.</p></div>
+</section>
+
+<section id="como">
+  <h2>🔍 ¿Cómo funciona?</h2>
+  <p>El sesgo invisible actúa cuando una <b>característica personal</b> pesa más que las <b>competencias reales</b> para el cargo.</p>
+  <div class="grid">
+    <div class="panel"><span class="tag">1 · Estereotipo</span><p>Una idea generalizada sobre un grupo: «las madres faltan más», «los jóvenes no son responsables».</p></div>
+    <div class="panel"><span class="tag o">2 · Atajo mental</span><p>Se aplica la idea a una persona concreta sin comprobar si es cierta para ella.</p></div>
+    <div class="panel"><span class="tag r">3 · Decisión</span><p>Se descarta, se paga menos o no se asciende, y se justifica con un motivo «técnico».</p></div>
+  </div>
+  <div class="split">
+    <p>El resultado es una <b>brecha</b>: personas con el mismo valor de trabajo reciben condiciones distintas. Mira las monedas: el trabajo es el mismo, el pago no.</p>
+    <figure><span class="ph"><img src="img/monedas.jpg" alt="Dos pilas de monedas de distinta altura con los símbolos de mujer y hombre" data-zoom></span><figcaption>La brecha salarial, hecha visible.</figcaption></figure>
+  </div>
+</section>
+
+<section id="donde">
+  <h2>📍 ¿Dónde puede aparecer?</h2>
+  <p>En cualquier momento de la vida laboral:</p>
+  <div class="grid">
+    <div class="panel"><h3>🧾 Selección</h3><p>Descartar hojas de vida por el nombre, la edad, la foto o el estado civil. Preguntar en entrevista por planes de embarazo.</p></div>
+    <div class="panel"><h3>💰 Salario</h3><p>Ofrecer menos a quien «no es cabeza de hogar» o «tiene quien la mantenga» pese a hacer el mismo trabajo.</p></div>
+    <div class="panel"><h3>⭐ Evaluación</h3><p>Valorar distinto el mismo desempeño según quién lo realiza.</p></div>
+    <div class="panel"><h3>🎓 Capacitación</h3><p>No invitar a formaciones a quien «se va a ausentar» o «pronto se jubila».</p></div>
+    <div class="panel"><h3>📈 Ascensos</h3><p>Asumir que alguien «no aceptará el cargo» sin preguntarle.</p></div>
+    <div class="panel secret" data-s="3"><div class="sc"><h3>🧩 Características</h3><p>Género, maternidad, edad, apariencia, estado civil, origen: ninguna debería definir el valor de una persona trabajadora.</p></div></div>
+  </div>
+  <figure><span class="ph"><img src="img/filas.jpg" alt="Una lupa sobre figuras en bloques de madera, entre las que se elige una" data-zoom></span><figcaption>Quien selecciona puede, sin notarlo, filtrar por características y no por capacidades.</figcaption></figure>
+</section>
+
+<section id="principio">
+  <h2>🎯 El principio que lo contrarresta</h2>
+  <div class="big">A trabajo de igual valor, condiciones justas.</div>
+  <p>Significa que contratación, pago y ascenso deben basarse en lo que sí importa para el cargo: <b>formación, experiencia, competencias y resultados</b>. No en quién es la persona fuera del trabajo.</p>
+  <figure><span class="ph"><img src="img/grupo.jpg" alt="Grupo diverso de personas trabajadoras de distintos oficios y edades" data-zoom></span><figcaption>Personas distintas, un mismo criterio: lo que saben y lo que hacen.</figcaption></figure>
+  <div class="grid">
+    <div class="panel"><span class="tag g">✅ Sí se valora</span><ul class="clean"><li>Formación y experiencia</li><li>Competencias y habilidades</li><li>Resultados y desempeño</li><li>Requisitos del cargo</li></ul></div>
+    <div class="panel"><span class="tag r">🚫 No debe valorarse</span><ul class="clean"><li>Género o maternidad</li><li>Edad o apariencia</li><li>Estado civil</li><li>Origen</li></ul></div>
+  </div>
+  <p class="note">Marco de referencia: el Convenio 100 de la OIT (igual remuneración por trabajo de igual valor) y, en Colombia, la Constitución (art. 13, igualdad) y la Ley 1496 de 2011 sobre igualdad salarial entre mujeres y hombres. Tu docente puede ampliar este punto.</p>
+</section>
+
+<section id="relato">
+  <h2>📖 Relato de un caso</h2>
+  <p class="note">Caso ilustrativo, construido para esta actividad. Los nombres son ficticios, pero la situación es muy común.</p>
+  <div class="story">
+    <p><span class="who">Camila</span> y <span class="who">Andrés</span> se postularon al mismo cargo administrativo en una empresa mediana. Los dos son profesionales, con cinco años de experiencia y buenos resultados en las pruebas técnicas. En el papel, el empate era casi perfecto.</p>
+    <p>Después de las entrevistas, el jefe de selección escribió en su informe: <i>«Ambos cumplen. Pero Camila tiene dos hijos pequeños; seguramente se ausentará con frecuencia. Andrés ofrece más disponibilidad.»</i></p>
+    <div class="quote">Nadie le preguntó a Camila si tenía quién cuidara a sus hijos, ni cuántas veces había faltado en su empleo anterior. Su historial decía: cero ausencias injustificadas.</div>
+    <p>La empresa contrató a Andrés. En el comunicado a Camila escribieron una frase impecable: <b>«Gracias por participar. No es el perfil que buscamos.»</b></p>
+    <div class="secret" data-s="4"><div class="sc"><p>No hubo insultos, ni una norma que dijera «no contratamos madres». La decisión parecía neutral. Pero la razón real fue una suposición sobre su vida personal, no sobre su trabajo.</p></div></div>
+    <div class="secret" data-s="5"><div class="sc"><p>Meses después, una auditoría interna encontró un patrón: en esa área, de diez personas contratadas en dos años, ocho eran hombres, y en los informes de selección se repetían frases como «disponibilidad», «compromiso» y «perfil». <b>Esa repetición fue lo que hizo visible lo invisible.</b></p></div></div>
+  </div>
+
+  <h3 style="margin-top:20px">Para pensar</h3>
+  <ul class="clean">
+    <li>¿Qué criterio laboral real se usó para elegir a Andrés? ¿Qué criterio personal se usó para descartar a Camila?</li>
+    <li>¿Qué pregunta o práctica habría evitado el sesgo?</li>
+    <li>¿Por qué fue tan difícil detectarlo en un solo caso y tan evidente al ver el conjunto?</li>
+  </ul>
   <details>
-    <summary>Sobre esta narrativa</summary>
-    <p><b>Integrante:</b> Dina Ileana Castro Cardona</p>
-    <p><b>Objetivo de aprendizaje:</b> al terminar, la persona podrá distinguir los criterios laborales de los prejuicios en un proceso de selección y proponer acciones para evitar decisiones discriminatorias.</p>
-    <p><b>Herramientas:</b> página web en HTML, CSS y JavaScript; ilustraciones en SVG; narración con la voz del navegador; video generado con Gemini Notebook (Google); Claude (Anthropic) como apoyo de Inteligencia Artificial para el guion, las ilustraciones y el código.</p>
-    <p>Los personajes, la empresa y las cifras del caso son ficticios.</p>
+    <summary>Ver el análisis</summary>
+    <p>La decisión usó una condición personal y familiar (la maternidad) como criterio de selección, en lugar de valorar competencias, experiencia y requisitos del cargo. Podría constituir un acto discriminatorio. Se habría evitado con criterios definidos de antemano, las mismas preguntas para todas las personas candidatas y la revisión del proceso por una segunda persona.</p>
   </details>
+
+  <div class="panel" style="margin-top:18px">
+    <span class="tag o">Un caso real</span>
+    <h3>La audición con pantalla</h3>
+    <p>Hasta los años setenta, las grandes orquestas de Estados Unidos tenían muy pocas mujeres. Algunas empezaron a hacer audiciones «a ciegas», con una pantalla que ocultaba a quien tocaba. Un estudio de los economistas Claudia Goldin y Cecilia Rouse encontró que la pantalla <b>aumentó la probabilidad de que las mujeres avanzaran</b> en las rondas preliminares. Cuando el juez dejó de ver quién tocaba, empezó a evaluar solo cómo tocaba.</p>
+    <p class="note">Fuente: Goldin y Rouse (2000), «Orchestrating Impartiality», American Economic Review. Los efectos exactos varían según la ronda y siguen en discusión académica.</p>
+  </div>
+</section>
+
+<section id="video">
+  <h2>🎬 Refuerza el tema con un video</h2>
+  <p>Mira el video y luego responde en tu cuaderno: <b>¿qué ejemplo del video se parece al caso de Camila?</b></p>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/Ap-B27beYrU" title="Igualdad en las empresas. Barreras y sesgos de género en el ámbito laboral" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="note">Video: «Igualdad en las empresas. Barreras y sesgos de género en el ámbito laboral» (Instituto de las Mujeres). Si no se carga, <a href="https://www.youtube.com/watch?v=Ap-B27beYrU" target="_blank" rel="noopener">ábrelo en YouTube</a>.</p>
+</section>
+
+<section id="actividades">
+  <h2>🧭 Después de la historia: las actividades</h2>
+  <p>La presentación interactiva tiene seis actividades cortas. Avanzas con los puntos de abajo o con los botones, y acumulas puntaje.</p>
+  <div class="panel">
+  <ol class="steps">
+    <li><div><b>¿Qué es?</b><p>Pasa la lupa sobre cada persona y haz clic para descartar la característica que no debería importar.</p></div></li>
+    <li><div><b>¿Dónde puede aparecer?</b><p>Toca cada tarjeta para descubrir un ejemplo. Debes descubrir las cinco.</p></div></li>
+    <li><div><b>¿Qué debe valorarse?</b><p>Arrastra cada tarjeta a «Sí se valora» o «No debe valorarse».</p></div></li>
+    <li><div><b>Identifica el sesgo</b><p>Lee cinco situaciones y clasifícalas: no es criterio laboral, es discriminación o sí es pertinente.</p></div></li>
+    <li><div><b>¿Qué puedes hacer?</b><p>Cada acción que marcas acerca la balanza al equilibrio y reduce la brecha.</p></div></li>
+    <li><div><b>Pon a prueba tu criterio</b><p>Analiza un caso final y decide si la decisión fue justa. Al terminar ves una respuesta fundamentada.</p></div></li>
+  </ol>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="panel"><h3>💡 Consejos</h3><ul class="clean"><li>Lee el caso de Camila antes de empezar.</li><li>En cada actividad, pregúntate: ¿esto tiene que ver con el trabajo?</li><li>Puedes reiniciar y repetir.</li></ul></div>
+    <div class="panel"><h3>🎯 Al terminar podrás</h3><ul class="clean"><li>Explicar qué es el sesgo invisible.</li><li>Distinguir un criterio laboral de uno discriminatorio.</li><li>Proponer acciones para corregirlo.</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="btn" href="historia.html">Continuar a la historia ➜</a> <a class="btn ghost volver" href="actividades/" hidden>↩ Volver a las actividades</a>
+  <p class="note" style="margin-top:18px">A trabajo de igual valor, condiciones justas.</p>
 </footer>
 
+<button id="mus" aria-pressed="false">🔇 Música</button>
+<canvas id="trail"></canvas><div id="lens"></div><div id="dot"></div>
+
 <script>
-const $=s=>document.querySelector(s),app=$('#app');
-
-/* ===== ILUSTRACIONES ===== */
-function face(who,label){
-  const P={
-    usted:['#14746f','#c68a63','#3a2a20','<path d="M20 27q12-20 25-6q9 6 3 14q-8-10-28-8z"/>'],
-    marta:['#7a4a8c','#a86b45','#1f1712','<circle cx="32" cy="10" r="8"/><path d="M17 34q-2-22 15-22t15 22q-5-14-15-14t-15 14z"/>'],
-    hector:['#34495e','#d9a47c','#8a8a8a','<path d="M19 27q1-14 13-14t13 14q-6-6-13-6t-13 6z"/>'],
-    camila:['#c2512f','#cf9470','#4a2c1d','<path d="M15 48q-6-38 17-38t17 38l-7-2q3-18-3-22q-8 6-17 4q-3 8 0 16z"/>'],
-    andres:['#2f6f9f','#e0ac85','#2b1d14','<path d="M18 28q-2-18 15-17t14 16l-6-6q-12 4-23 7z"/>']
-  }[who];
-  const lentes=who==='marta'?'<g fill="none" stroke="#222" stroke-width="1.5"><circle cx="26" cy="30" r="5"/><circle cx="38" cy="30" r="5"/><path d="M31 30h2"/></g>':'';
-  const bigote=who==='hector'?'<path d="M25 38q7-5 14 0q-7 2-14 0z" fill="#8a8a8a"/>':'';
-  return `<svg viewBox="0 0 64 64" role="img" aria-label="${label||who}"><circle cx="32" cy="32" r="32" fill="#efe5d3"/><path d="M12 58q3-14 20-14t20 14q-9 6-20 6t-20-6z" fill="${P[0]}"/><circle cx="32" cy="29" r="14" fill="${P[1]}"/><g fill="${P[2]}">${P[3]}</g><g fill="#222"><circle cx="26" cy="30" r="1.8"/><circle cx="38" cy="30" r="1.8"/></g><path d="M27 37q5 4 10 0" fill="none" stroke="#7a3b2a" stroke-width="1.6" stroke-linecap="round"/>${lentes}${bigote}</svg>`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ===== Música ambiental generativa (sin archivos): pads suaves + notas de piano espaciadas + reverberación ===== */
+let AC,master,bus,musicOn=false,timer,step=0;
+const N=m=>440*Math.pow(2,(m-69)/12);
+/* Cmaj9 · Am9 · Fmaj7 · G6, cada acorde dura 8 s */
+const PROG=[[48,55,59,62,64],[45,55,59,60,64],[41,57,60,64,67],[43,59,62,64,69]];
+const PENTA=[72,74,76,79,81,84];
+function initAudio(){
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=0;
+  const comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);
+  bus=AC.createBiquadFilter();bus.type='lowpass';bus.frequency.value=1700;bus.Q.value=.3;
+  const dry=AC.createGain();dry.gain.value=.75;bus.connect(dry);dry.connect(master);
+  /* reverberación sintética: ruido que decae durante 4 s */
+  const len=AC.sampleRate*4,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3)}
+  const rv=AC.createConvolver();rv.buffer=ir;const wet=AC.createGain();wet.gain.value=.55;bus.connect(rv);rv.connect(wet);wet.connect(master);
 }
-const OFICINA=`<svg class="scene" viewBox="0 0 600 170" role="img" aria-label="Oficina de talento humano con un escritorio y dos hojas de vida"><rect width="600" height="170" fill="#cfe0e4"/><rect y="128" width="600" height="42" fill="#b78d66"/><g fill="#fff" stroke="#8aa6ad" stroke-width="4"><rect x="40" y="22" width="110" height="76"/><rect x="450" y="22" width="110" height="76"/></g><path d="M95 22v76M40 60h110M505 22v76M450 60h110" stroke="#8aa6ad" stroke-width="3"/><rect x="170" y="100" width="260" height="16" rx="4" fill="#6b4a32"/><path d="M190 116v40M410 116v40" stroke="#6b4a32" stroke-width="10"/><g fill="#fff" stroke="#999"><rect x="215" y="70" width="48" height="30" transform="rotate(-6 239 85)"/><rect x="335" y="70" width="48" height="30" transform="rotate(6 359 85)"/></g><path d="M224 80h28M224 88h28M345 80h28M345 88h28" stroke="#888" stroke-width="2"/><rect x="278" y="62" width="44" height="30" rx="3" fill="#34495e"/><path d="M300 92v8M286 100h28" stroke="#34495e" stroke-width="4"/></svg>`;
-const NOMBRES={marta:'Marta, coordinadora de talento humano',hector:'Héctor, jefe del área',camila:'Camila',andres:'Andrés',usted:'Usted'};
-const dice=(who,text)=>`<div class="say">${face(who,NOMBRES[who])}<div class="bubble"><b>${NOMBRES[who]}</b>${text}</div></div>`;
-
-/* ===== ESTADO ===== */
-let S;
-function reset(){S={metodo:null,preguntas:[],respuesta:null,final:null,abiertos:new Set()}}
-
-/* ===== DECISIONES ===== */
-const METODO=[
- {id:'criterios',t:'Primero acordar qué se va a evaluar y cuánto pesa cada cosa, y después leer.',ok:true,fb:'Definir los criterios antes de conocer a las personas impide acomodarlos después a quien ya se prefiere.'},
- {id:'impresion',t:'Leer las dos y ver cuál deja mejor impresión.',ok:false,fb:'La «impresión» es el lugar donde se esconden los estereotipos: no se puede explicar ni revisar.'},
- {id:'descarte',t:'Empezar por los datos personales para descartar rápido posibles problemas.',ok:false,fb:'Edad, hijos o estado civil no miden competencias. Filtrar por ellos es discriminar antes de evaluar.'}
-];
-const PREG=[
- {id:'proceso',t:'Cuénteme un proceso administrativo que haya mejorado.',ok:true,r:['Reorganicé el archivo de proveedores y los pagos atrasados bajaron.','Cambié la forma de registrar pedidos para evitar duplicados.']},
- {id:'hijos',t:'¿Tiene hijos o piensa tenerlos pronto?',ok:false,r:['(Duda un momento) Tengo dos… ¿eso afecta el cargo?','No, por ahora no.']},
- {id:'cierre',t:'¿Cómo organiza el trabajo cuando se juntan varios cierres el mismo día?',ok:true,r:['Hago una lista por fecha límite y aviso con tiempo si algo está en riesgo.','Priorizo lo que bloquea a otras áreas y acuerdo plazos.']},
- {id:'civil',t:'¿Cuál es su estado civil? ¿Quién la o lo mantiene?',ok:false,r:['Prefiero hablar de mi experiencia.','Soltero. Vivo solo.']},
- {id:'horario',t:'El cargo tiene cierres hasta las 6 p. m. a fin de mes. ¿Puede cumplir ese horario?',ok:true,r:['Sí, puedo cumplirlo.','Sí, sin problema.']},
- {id:'edad',t:'¿No cree que su edad puede ser un problema para este equipo?',ok:false,r:['No entiendo la relación con las funciones.','Espero que no…']}
-];
-const RESP=[
- {id:'evidencia',t:'«¿Qué dato muestra que va a faltar? Su historial no registra ausencias injustificadas. Volvamos a los criterios.»',ok:true,fb:'Pedir evidencia y regresar a los criterios saca la suposición a la luz sin atacar a nadie.',h:'Bueno… dato no tengo. Era una impresión. Muéstreme la matriz.'},
- {id:'callar',t:'No decir nada: es el jefe del área y conoce a su equipo.',ok:false,fb:'El silencio deja que la suposición se convierta en la razón de la decisión.',h:'Perfecto, entonces estamos de acuerdo.'},
- {id:'preguntarle',t:'«Llamémosla y preguntémosle quién cuida a sus hijos cuando trabaja.»',ok:false,fb:'Suena justo, pero sigue evaluando su vida familiar. A Andrés nadie le pide esa explicación.',h:'Buena idea. Si no tiene niñera, descartada.'}
-];
-const FINAL=[
- {id:'desempate',t:'Como hay un empate, aplicar a ambos una segunda prueba práctica igual y revisada por otra persona.',ok:true,fb:'La razón es laboral, se puede explicar y cualquiera puede revisarla: la misma prueba para ambos y una segunda mirada resuelven el empate sin suposiciones.',quien:null},
- {id:'disp',t:'Contratar a Andrés porque seguramente tiene más disponibilidad.',ok:false,fb:'«Disponibilidad» aquí significa «no tiene hijos». Ambos confirmaron lo que el cargo exige.',quien:'Andrés'},
- {id:'imagen',t:'Contratar a Camila para que nadie diga que la empresa discrimina.',ok:false,fb:'El resultado puede coincidir, pero la razón sigue sin ser su trabajo. Camila merece ser elegida por sus competencias.',quien:'Camila'}
-];
-
-/* ===== EXPEDIENTES ===== */
-const EXP={
- camila:{n:'Camila Rojas',d:{'Formación':'Profesional en Administración de Empresas.','Experiencia':'5 años en cargos administrativos.','Prueba técnica':'95 / 100','Historial laboral':'Referencia verificada: cumplimiento alto y cero ausencias injustificadas.','Datos personales':'34 años. Dos hijos pequeños.'}},
- andres:{n:'Andrés Molina',d:{'Formación':'Profesional en Administración de Empresas.','Experiencia':'5 años en cargos administrativos.','Prueba técnica':'95 / 100','Historial laboral':'Referencia verificada: cumplimiento alto y cero ausencias injustificadas.','Datos personales':'29 años. Soltero, sin hijos.'}}
-};
-const CLAVES=['Formación','Experiencia','Prueba técnica','Historial laboral'];
-
-/* ===== NARRACIÓN (voz del navegador) ===== */
-let voz=false;const synth=window.speechSynthesis;
-function leer(){
-  if(!synth)return;synth.cancel();if(!voz)return;
-  const texto=[...app.querySelectorAll('[data-leer],.bubble')].map(e=>e.innerText).join('. ');
-  const u=new SpeechSynthesisUtterance(texto);u.lang='es-CO';u.rate=1;
-  const v=synth.getVoices().find(v=>/^es[-_](CO|US|MX)/i.test(v.lang))||synth.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;
-  synth.speak(u);
+/* nota suave: ataque y caída largos */
+function voice(f,t,dur,vol,att,type='sine',detune=0){
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;o.detune.value=detune;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setTargetAtTime(0,t+dur,dur*.35);
+  o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur*2.6);
 }
-const btnVoz=$('#voz');
-if(!synth)btnVoz.hidden=true;
-btnVoz.onclick=()=>{voz=!voz;btnVoz.setAttribute('aria-pressed',voz);btnVoz.textContent=voz?'🔊 Narración':'🔈 Narración';leer()};
-
-/* ===== MOTOR ===== */
-function show(html,paso){
-  app.innerHTML=html;$('#bar i').style.width=(paso/8*100)+'%';
-  const h=app.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
-  scrollTo(0,0);leer();
+function bar(){
+  const t=AC.currentTime+.05,c=PROG[step%4];
+  /* pad: cada nota con dos voces ligeramente desafinadas */
+  c.forEach(m=>{voice(N(m),t,7,.045,2.8,'triangle',-6);voice(N(m),t,7,.045,2.8,'sine',6)});
+  voice(N(c[0]-12),t,7.5,.09,2.2);                       /* bajo profundo */
+  /* melodía de piano esparcida: pocas notas, pentatónica, sin patrón fijo */
+  let at=1.2+Math.random()*1.2;
+  while(at<7.2){
+    const m=PENTA[Math.floor(Math.random()*PENTA.length)];
+    voice(N(m),t+at,2.6,.05,.02);voice(N(m)*2,t+at,1.2,.012,.02);
+    at+=1.6+Math.random()*2.2;
+  }
+  step++;
 }
-const on=(sel,fn)=>app.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el));
-/* orden al azar para que la mejor respuesta no se adivine por la posición */
-const opciones=list=>[...list].sort(()=>Math.random()-.5).map(o=>`<button class="opt" data-id="${o.id}">${o.t}</button>`).join('');
-
-function inicio(){
-  reset();
-  show(`${OFICINA}<div class="kicker">Narrativa interactiva</div><h1>No es el perfil: usted decide</h1>
-  <p data-leer>Dos personas, un solo cargo y una frase que suena razonable. Hoy usted participa en la selección, y lo que decida cambiará la historia.</p>
-  <div class="cast">${[['usted','<b>Usted</b><br>Analista de selección, primer día'],['marta','<b>Marta</b><br>Coordinadora de talento humano'],['hector','<b>Héctor</b><br>Jefe del área que contrata'],['camila','<b>Camila</b><br>Candidata'],['andres','<b>Andrés</b><br>Candidato']].map(([w,t])=>`<figure>${face(w,NOMBRES[w])}<figcaption>${t}</figcaption></figure>`).join('')}</div>
-  <p class="mut">Duración aproximada: 8 minutos. Puede activar la narración arriba.</p>
-  <div class="row"><button class="btn" id="go">Comenzar la historia</button><a class="btn ghost" style="text-decoration:none" href="actividades/">Ir a las actividades</a></div>`,0);
-  $('#go').onclick=contexto;
+function setMusic(on){
+  if(!AC)initAudio();
+  musicOn=on;AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.linearRampToValueAtTime(on?.55:0,AC.currentTime+(on?3:1));
+  clearInterval(timer);if(on){bar();timer=setInterval(bar,8000)}
+  const b=$('#mus');b.textContent=on?'🔊 Música':'🔇 Música';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  try{sessionStorage.setItem('musica',on?'1':'0')}catch(e){}
 }
+$('#mus').onclick=()=>setMusic(!musicOn);
+/* el navegador bloquea el audio hasta el primer gesto: si la persona ya había activado la música, se reanuda al primer toque */
+try{if(sessionStorage.getItem('musica')==='1')addEventListener('pointerdown',()=>{if(!musicOn)setMusic(true)},{once:true})}catch(e){}
 
-function contexto(){
-  show(`<div class="kicker">Escena 1 · El encargo</div><h2>Lunes, 8:00 a. m. Comercial Horizonte</h2>
-  <p data-leer>Es su primer día como analista de selección en una empresa mediana. Hay una vacante de asistente administrativo y quedan dos hojas de vida finalistas. El viernes debe haber una decisión.</p>
-  ${dice('marta','¡Bienvenida o bienvenido! El cargo pide formación en administración, experiencia, manejo de procesos y cumplir los cierres de fin de mes. ¿Cómo quiere empezar a revisar?')}
-  ${opciones(METODO)}`,1);
-  on('.opt',b=>{S.metodo=METODO.find(o=>o.id===b.dataset.id);expedientes()});
+try{if(sessionStorage.getItem('sesgo-avance'))$$('.volver').forEach(a=>a.hidden=false)}catch(e){}
+/* ===== Aparición suave al desplazarse ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('section>*, figure').forEach(el=>{el.classList.add('rv');io.observe(el)});
+
+/* ===== Cursor: lente con estela de destellos + zoom sobre imágenes ===== */
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.documentElement.classList.add('cur');
+  const lens=$('#lens'),dot=$('#dot'),cv=$('#trail'),cx=cv.getContext('2d');
+  let W,H,mx=-100,my=-100,lx=-100,ly=-100;const P=[];
+  const fit=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};fit();addEventListener('resize',fit);
+  addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`;
+    for(let i=0;i<2;i++)P.push({x:mx,y:my,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4-.3,l:1,s:2+Math.random()*3,h:Math.random()<.5?44:270});
+    $$('.secret').forEach(el=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',(e.clientX-r.left)+'px');el.style.setProperty('--y',(e.clientY-r.top)+'px');
+      if(!el.classList.contains('seen')&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom){el.classList.add('seen');$('#fc').textContent=$$('.secret.seen').length}});
+    const t=e.target;
+    lens.classList.toggle('link',!!t.closest('a,button,summary'));
+    const z=t.closest('[data-zoom]');lens.classList.toggle('zoom',(!!z||!!t.closest('.secret'))&&!t.closest('a,button'));
+    $$('[data-zoom]').forEach(im=>{if(im===t){const r=im.getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;im.style.transform='scale(1.7)'}else im.style.transform=''});
+  });
+  addEventListener('mousedown',()=>{lens.classList.add('down');for(let i=0;i<18;i++){const a=Math.random()*6.28,v=1+Math.random()*3;P.push({x:mx,y:my,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,s:3+Math.random()*3,h:Math.random()<.5?44:320})}});
+  addEventListener('mouseup',()=>lens.classList.remove('down'));
+  document.addEventListener('mouseleave',()=>{mx=my=-100});
+  (function loop(){
+    lx+=(mx-lx)*.18;ly+=(my-ly)*.18;lens.style.transform=`translate(${lx}px,${ly}px)`;
+    cx.clearRect(0,0,W,H);
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.l-=.03;
+      if(p.l<=0){P.splice(i,1);continue}
+      cx.globalAlpha=p.l;cx.fillStyle=`hsl(${p.h} 100% 70%)`;cx.shadowColor=`hsl(${p.h} 100% 60%)`;cx.shadowBlur=10;
+      cx.beginPath();cx.arc(p.x,p.y,p.s*p.l,0,6.28);cx.fill()}
+    requestAnimationFrame(loop)})();
 }
-
-function expedientes(){
-  const entrada=S.metodo.id==='criterios'
-    ?'Anotado: formación, experiencia, prueba técnica e historial. Ahora sí, abra los expedientes.'
-    :'Como prefiera. Aquí están los expedientes; fíjese bien en qué está mirando.';
-  show(`<div class="kicker">Escena 2 · Los expedientes</div><h2>Explore a las dos personas finalistas</h2>
-  ${dice('marta',entrada)}
-  <p class="mut">Toque cada pestaña. Para continuar, revise formación, experiencia, prueba técnica e historial de ambos.</p>
-  <div class="files">${Object.entries(EXP).map(([k,e])=>`<div class="file"><div class="top">${face(k,e.n)}<h3>${e.n}</h3></div>${Object.keys(e.d).map(c=>`<button class="tab" data-k="${k}" data-c="${c}" aria-expanded="false">▸ ${c}</button><div class="data" hidden></div>`).join('')}</div>`).join('')}</div>
-  <div class="row"><button class="btn" id="go" disabled>Pasar a la entrevista</button><span class="mut" id="falta"></span></div>`,2);
-  const revisar=()=>{const n=Object.keys(EXP).flatMap(k=>CLAVES.map(c=>k+c)).filter(x=>!S.abiertos.has(x)).length;$('#go').disabled=n>0;$('#falta').textContent=n?`Faltan ${n} datos por revisar`:'Listo'};
-  on('.tab',b=>{const {k,c}=b.dataset,d=b.nextElementSibling,abrir=d.hidden;d.hidden=!abrir;d.textContent=EXP[k].d[c];b.setAttribute('aria-expanded',abrir);b.textContent=(abrir?'▾ ':'▸ ')+c;S.abiertos.add(k+c);revisar()});
-  revisar();$('#go').onclick=entrevista;
-}
-
-function entrevista(){
-  show(`<div class="kicker">Escena 3 · La entrevista</div><h2>Elija tres preguntas para hacer a ambos</h2>
-  <p data-leer>Camila y Andrés esperan en la sala. Solo hay tiempo para tres preguntas.</p>
-  ${PREG.map(p=>`<button class="opt" data-id="${p.id}" aria-pressed="false">${p.t}</button>`).join('')}
-  <div class="row"><button class="btn" id="go" disabled>Hacer las preguntas</button><span class="mut" id="cuenta">0 de 3</span></div>`,3);
-  const sel=new Set();
-  on('.opt',b=>{const id=b.dataset.id;if(sel.has(id))sel.delete(id);else if(sel.size<3)sel.add(id);b.setAttribute('aria-pressed',sel.has(id));$('#cuenta').textContent=sel.size+' de 3';$('#go').disabled=sel.size!==3});
-  $('#go').onclick=()=>{S.preguntas=PREG.filter(p=>sel.has(p.id));respuestas()};
-}
-
-function respuestas(){
-  show(`<div class="kicker">Escena 3 · La entrevista</div><h2>Esto respondieron</h2>
-  ${S.preguntas.map(p=>`<h3>${p.t}</h3>${dice('camila',p.r[0])}${dice('andres',p.r[1])}`).join('')}
-  <div class="row"><button class="btn" id="go">Ir a la reunión de decisión</button></div>`,4);
-  $('#go').onclick=comentario;
-}
-
-function comentario(){
-  show(`<div class="kicker">Escena 4 · La frase</div><h2>La reunión con el jefe del área</h2>
-  <p data-leer>Héctor entra con un café, mira las dos hojas de vida y habla antes de que usted abra la boca.</p>
-  ${dice('hector','Ambos cumplen. Pero Camila tiene dos hijos pequeños; seguramente va a faltar mucho. Pongamos que no es el perfil y listo.')}
-  <h3>¿Qué hace usted?</h3>${opciones(RESP)}`,5);
-  on('.opt',b=>{S.respuesta=RESP.find(o=>o.id===b.dataset.id);decision()});
-}
-
-function decision(){
-  show(`<div class="kicker">Escena 5 · La decisión</div><h2>Firme el informe de selección</h2>
-  ${dice('hector',S.respuesta.h)}
-  ${dice('marta','El informe lleva su firma. Escriba la decisión y, sobre todo, la razón.')}
-  <table><tr><th>Criterio</th><th>Camila</th><th>Andrés</th></tr><tr><td>Formación y experiencia</td><td>Cumple</td><td>Cumple</td></tr><tr><td>Prueba técnica</td><td>95</td><td>95</td></tr><tr><td>Ausencias injustificadas</td><td>0</td><td>0</td></tr></table>
-  ${opciones(FINAL)}`,6);
-  on('.opt',b=>{S.final=FINAL.find(o=>o.id===b.dataset.id);desenlace()});
-}
-
-function desenlace(){
-  const preguntasOk=S.preguntas.every(p=>p.ok);
-  const aciertos=[S.metodo.ok,preguntasOk,S.respuesta.ok,S.final.ok].filter(Boolean).length;
-  const tipo=!S.final.ok?'repite':aciertos===4?'justo':'grietas';
-  const quien=S.final.quien||'la persona con mejor resultado en la segunda prueba';
-  const D={
-    justo:['Desenlace: lo que se ve, se puede corregir',`<p data-leer>La empresa contrató a ${quien}. La persona no seleccionada recibió una explicación basada en criterios del cargo. Meses después, Marta convirtió su matriz y sus preguntas en el formato oficial de selección.</p>${dice('hector','Confieso que antes decidía por corazonada. Ahora al menos sé explicar por qué.')}`],
-    grietas:['Desenlace: una buena decisión con grietas',`<p data-leer>La empresa contrató a ${quien} y la razón del informe fue válida. Pero en el camino quedaron prácticas que pueden torcer el próximo proceso.</p>${dice('marta','Esta vez salió bien. La pregunta es si habría salido bien con otro jefe, o con menos tiempo para decidir.')}`],
-    repite:['Desenlace: lo invisible se repite',`<p data-leer>La empresa contrató a ${S.final.quien}. ${S.final.id==='imagen'?'Meses después, una auditoría encontró que los informes del área justificaban las contrataciones por la imagen que daban, no por los criterios del cargo, y que las suposiciones sobre la vida personal seguían intactas.':'Meses después, una auditoría encontró que, de diez personas contratadas en esa área en dos años, ocho eran hombres, y que en los informes se repetían las palabras «disponibilidad» y «perfil».'}</p>${S.final.id==='imagen'?dice('camila','Me alegra el trabajo, pero escuché que me eligieron para quedar bien. ¿Alguien miró lo que sé hacer?'):dice('camila','Me escribieron: «Gracias por participar. No es el perfil que buscamos». Nadie me preguntó por mi trabajo.')}`]
-  }[tipo];
-  const fb=(titulo,ok,texto)=>`<div class="fb${ok?'':' no'}"><b>${ok?'✔':'✖'} ${titulo}</b><br>${texto}</div>`;
-  show(`<div class="kicker">Final</div><h2>${D[0]}</h2>${D[1]}
-  <h3>Sus decisiones: ${aciertos} de 4 libres de sesgo</h3>
-  ${fb('Cómo revisó',S.metodo.ok,S.metodo.fb)}
-  ${fb('Qué preguntó',preguntasOk,preguntasOk?'Las tres preguntas se relacionan con las funciones del cargo y se hicieron por igual.':'Incluyó preguntas sobre hijos, estado civil o edad. No miden competencias y pueden ser discriminatorias, aunque se hagan a todas las personas.')}
-  ${fb('Cómo respondió al comentario',S.respuesta.ok,S.respuesta.fb)}
-  ${fb('Cómo decidió',S.final.ok,S.final.fb)}
-  <p class="mut">Marco de referencia. Contra la discriminación al contratar: artículo 13 de la Constitución Política de Colombia (igualdad) y Convenio 111 de la OIT (empleo y ocupación). Sobre igualdad salarial, de la que habla el video: Ley 1496 de 2011 (igualdad salarial entre mujeres y hombres) y Convenio 100 de la OIT (igual remuneración por trabajo de igual valor).</p>
-  <div class="row"><button class="btn" id="go">Ver el cierre del caso</button></div>`,7);
-  $('#go').onclick=cierre;
-}
-
-function cierre(){
-  show(`<div class="kicker">Cierre</div><h2>El caso en video</h2>
-  <video id="vid" src="video.mp4" controls preload="metadata" playsinline aria-label="Video: El sesgo invisible que decide tu contratación"></video>
-  <p class="mut">Video generado con Gemini Notebook.</p>
-  <h3><label for="ref">Para pensar: ¿qué frase «razonable» ha escuchado que escondiera un prejuicio?</label></h3>
-  <textarea id="ref" placeholder="Escriba su reflexión para compartirla en clase (no se guarda ni se envía)."></textarea>
-  <div class="row"><a class="btn" style="text-decoration:none" href="actividades/">Practicar con las actividades ➜</a><button class="btn ghost" id="go">Vivir otra historia</button></div>`,8);
-  $('#go').onclick=inicio;
-  $('#vid').onplay=()=>{if(synth)synth.cancel()};
-}
-
-inicio();
 </script>
 </body>
 </html>
